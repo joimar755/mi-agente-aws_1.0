@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Generate tests on agent.py save",
+  "description": "Al guardar agent.py, genera o actualiza test_agent.py con pruebas unitarias pytest para cada herramienta en tools.py, verificando tipos de retorno e inputs inválidos.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "agent.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "El archivo agent.py acaba de ser guardado. Lee tools.py y genera o actualiza el archivo test_agent.py con pruebas unitarias usando pytest.\n\nPasos:\n1. Lee tools.py para identificar todas las funciones decoradas con @tool y sus parámetros.\n2. Lee test_agent.py si existe, para no eliminar pruebas existentes válidas.\n3. Genera o actualiza test_agent.py con pruebas para CADA herramienta que cubran:\n   a. Que la función retorna el tipo correcto (dict, list, str, etc. según corresponda).\n   b. Que los campos clave esperados están presentes en el resultado.\n   c. Que inputs inválidos son manejados correctamente (retornan error descriptivo, no lanzan excepción).\n   d. Al menos un caso feliz con valores representativos.\n\nReglas para el archivo generado:\n- Importar las funciones directamente desde tools (no desde strands): `from tools import ...`\n- Las funciones decoradas con @tool de Strands se pueden llamar directamente como funciones Python normales en los tests, pasando los argumentos como keyword arguments.\n- No mockear las funciones de tools, llamarlas directamente.\n- No importar ni instanciar Agent en los tests.\n- Usar nombres de test descriptivos: test_<herramienta>_<escenario>.\n- Cada clase de test agrupa los casos de una herramienta.\n- Incluir un comentario al inicio indicando que el archivo fue generado automáticamente.\n\nEscribe el archivo test_agent.py completo y actualizado."
+  }
+}

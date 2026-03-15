@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Validate @tool functions on save",
+  "description": "Al guardar tools.py, verifica que cada función decorada con @tool tenga docstring, type hints en todos los parámetros y type hint en el valor de retorno. Muestra advertencias claras si falta alguno.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "tools.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "El archivo tools.py acaba de ser guardado. Analiza su contenido y verifica que CADA función decorada con @tool cumpla los siguientes requisitos:\n\n1. Tiene un docstring con descripción clara (no vacío, al menos 1 oración).\n2. Todos sus parámetros tienen type hints.\n3. El valor de retorno tiene type hint (-> tipo).\n\nPara hacer la verificación:\n- Lee el archivo tools.py\n- Identifica todas las funciones precedidas por @tool\n- Para cada función, comprueba los 3 requisitos\n\nSi todo está correcto, muestra: \"✅ tools.py validado: todas las funciones @tool cumplen los requisitos.\"\n\nSi hay problemas, muestra una advertencia por cada función con el formato:\n\"⚠️ [nombre_funcion]: falta [docstring | type hint en parámetro 'x' | type hint de retorno]\"\n\nNo modifiques ningún archivo, solo reporta los resultados."
+  }
+}
